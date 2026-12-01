@@ -80,12 +80,13 @@ def _build_support_dicts():
                 xcent[epoch][camera][ccd].append(x)
                 ycent[epoch][camera][ccd].append(y)
 
-            xs[camera][ccd] = list(np.mean(xs[camera][ccd], axis=0))
-            ys[camera][ccd] = list(np.mean(ys[camera][ccd], axis=0))
+            xs[camera][ccd] = list(np.mean(xs[camera][ccd], axis=0))  # / pixel_scale
+            ys[camera][ccd] = list(np.mean(ys[camera][ccd], axis=0))  # / pixel_scale
 
             for epoch in epochs:
-                xcent[epoch][camera][ccd] = float(np.mean(xcent[epoch][camera][ccd]))
-                ycent[epoch][camera][ccd] = float(np.mean(ycent[epoch][camera][ccd]))
+                # This needs to be the crpix of the camera
+                xcent[epoch][camera][ccd] = float(np.mean(xcent[epoch][camera][ccd])) # / pixel_scale
+                ycent[epoch][camera][ccd] = float(np.mean(ycent[epoch][camera][ccd])) # / pixel_scale
 
     log.debug("Building SIP data.")
     sip = {}
@@ -176,6 +177,9 @@ def _add_sector_data(sector, c0):
 
             sips = wcss[idx].sip
 
+            # we create a dictionary of the sector data (ref pixels, ref values, SIP polynomials, corner locations, etc.)
+            # with camera and ccd as keys, which is then added to a dictionary of the sector data
+            # and saved to the json file
             sector_dict[cam][idx + 1] = {
                 "pa": pa.rad,
                 "sep": sep.deg,
