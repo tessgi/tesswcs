@@ -129,8 +129,8 @@ class WCS(astropyWCS):
             TESS sector number. Used to determine the epoch and nominal reference pixel
             (CRPIX = [1045, 1001] for sectors <= 90, epoch 1; [1069, 1025] for sectors >= 91, epoch 2).
         epoch : int, optional
-            Explicit epoch index to select the reference pixels (epoch 1: CRPIX = [1045, 1001] 
-            or epoch 2: CRPIX = [1069, 1025]). Overrides sector if provided. Defaults to 1 if neither 
+            Explicit epoch index to select the reference pixels (epoch 1: CRPIX = [1045, 1001]
+            or epoch 2: CRPIX = [1069, 1025]). Overrides sector if provided. Defaults to 1 if neither
             sector nor epoch is specified.
         warp : bool
             Whether to warp by the best fit TESS Camera/CCD warp. This is recommended,

@@ -38,8 +38,8 @@ pixel_size = 0.015
 # Reference pixels per epoch
 # Epoch 1: Sectors 1-90
 # Epoch 2: Sectors 91+
-# in reality the change in reference pixel happened in the middle of sector 91, which 
-# means the average WCS for this sector is either epoch 1 or 2, 
+# in reality the change in reference pixel happened in the middle of sector 91, which
+# means the average WCS for this sector is either epoch 1 or 2,
 # but we will use epoch 2 for simplicity.
 CRPIX_EPOCHS = {
     1: [1045, 1001],

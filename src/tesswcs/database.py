@@ -85,8 +85,12 @@ def _build_support_dicts():
 
             for epoch in epochs:
                 # This needs to be the crpix of the camera
-                xcent[epoch][camera][ccd] = float(np.mean(xcent[epoch][camera][ccd])) # / pixel_scale
-                ycent[epoch][camera][ccd] = float(np.mean(ycent[epoch][camera][ccd])) # / pixel_scale
+                xcent[epoch][camera][ccd] = float(
+                    np.mean(xcent[epoch][camera][ccd])
+                )  # / pixel_scale
+                ycent[epoch][camera][ccd] = float(
+                    np.mean(ycent[epoch][camera][ccd])
+                )  # / pixel_scale
 
     log.debug("Building SIP data.")
     sip = {}
