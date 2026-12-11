@@ -129,4 +129,4 @@ To update `tesswcs` with, for example, new pointing information, follow these st
 
 ## AI-Assisted Code Disclaimer
 
-Portions of this code were generated or refined using AI models. All code has been reviewed and tested by human developers for correctness and project requirements. Use at your own risk.
+Portions of this code were generated or refined using AI models. All code has been reviewed and tested by human developers for correctness and project requirements.
