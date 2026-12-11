@@ -41,7 +41,7 @@ CDELT : -1.0 1.0
 NAXIS : 2078  2136
 ```
 
-This returns an `astropy` World Coordinate System object so you can use all the features of `astropy`. For example, using `astropy`'s WCS interface you can now either work with this object, for example you can obtain the sky position of row and column positions
+This returns an `astropy` World Coordinate System object. This WCS has a Pixel Coordinate (PC) matrix from the requested sector FFI headers, but SIP (Simple Imaging Polynomial) coefficients averaged across all available TESS sectors. This provides more accurate distortion correction, particularly in the corners of TESS's large FoV. All built-in features of `astropy`'s WCS are available, for example you can obtain the sky coordinates of row and column positions
 
 ```python
 wcs.pixel_to_world(row, column)
@@ -100,6 +100,10 @@ In version 1.2 and higher `tesswcs` now includes the expected pointing parameter
 
 TESS observes large parts of the sky with a rapid cadence during ~27 day sectors. Since the spacecraft orbits the Earth, which in turn orbits the Sun, the spacecraft moving at high velocity. Because of its large field of view, this imparts a differential velocity aberration (i.e. targets at different parts of the detector have a different apparent motion.) `tesswcs` provides a static World Coordinate System solution at the mean time of the observation, which can not account for this differential velocity aberration. This can cause small (usually subpixel) apparent inaccuracies of the pointing over time. As such, `tesswcs` alone can not be used for astrometric measurements with TESS.
 
+## Change in FFI Reference Pixels during Sector 91
+
+Starting in Sector 91, the SPOC pipeline shifted the nominal reference pixel in TESS FITS WCS from CRPIX=[1045, 1001] to [1069, 1025] (a 24-pixel translation). In version 1.10 `tesswcs` solved this by computing average distortion solutions (Simple Imaging Polynomial - SIP) in two epochs. Epoch 1 uses sectors 1-90, while epoch 2 stars with sector 91 and onwards. This helps preserve WCS precision and accuracy for sectors 1-90, while these will improve for sectors 91+ as TESS observes more. See [#30](https://github.com/tessgi/tesswcs/issues/30) for details. This change happened in the middle of the sector, making the average solution less precise (when compared to other sectors) with either choice of epoch. We adopted epoch 2 for sector 91.
+
 ## Updating `tesswcs`
 
 To update `tesswcs` with, for example, new pointing information, follow these steps:
@@ -120,3 +124,9 @@ To update `tesswcs` with, for example, new pointing information, follow these st
 - v.1.8.0 added special TESS 3I/ATLAS pointings, functionality to handle non-sequential interrupting observations
 - v1.9.0 added Cycle 10 pointings
 - v1.9.4 replacing deprecated `numpy.in1d` with `numpy.isin`
+- v1.10.0 Major changes include: fixing the change in pixel reference for the FFI WCS produced by SPOC since sector 91 and archiving sector 1751. Minor changes include a bug in the col/row order used for WCS identified by @ben-cassese, documentation updates noted by @altuson and @jorgemarpa, and GitHub workflows updated with new prepackaged action versions
+
+
+## AI-Assisted Code Disclaimer
+
+Portions of this code were generated or refined using AI models. All code has been reviewed and tested by human developers for correctness and project requirements.
